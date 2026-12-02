@@ -6,7 +6,7 @@
 /*   By: nzimmerm <nzimmerm@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 15:27:41 by nzimmerm          #+#    #+#             */
-/*   Updated: 2026/11/23 15:55:04 by nzimmerm         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:37:35 by nzimmerm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static void	ft_jouer(int *score)
 {
 	ssize_t	bytes_read;
 	char	buffer[BUFFER_SIZE];
-	char	*tab[];
+	int		tab[};
 
 
 }
