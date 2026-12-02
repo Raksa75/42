@@ -1,1 +1,15 @@
 *:Zone.Identifier
+
+# Compilation
+*.o
+*.a
+a.out
+
+# Executables
+Games/PFC/pfc
+Training/SortList/test
+PushSwap/**/push_swap
+
+# Fichiers temporaires de vim
+*.swp
+*.swo
