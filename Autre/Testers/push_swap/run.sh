@@ -4,7 +4,7 @@ cd "$(dirname "$0")" || exit 1
 source ../common/common.sh
 ID="push_swap"
 load_conf "$ID"
-SRC="${PROJECT_DIR:-$TESTERS_DIR/../$REPO_DIR}"
+SRC="${PROJECT_DIR:-$REPO_ROOT/$REPO_DIR}"
 TMP="$(mktemp -d)"
 parse_args "$@"
 

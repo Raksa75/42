@@ -11,7 +11,7 @@ reused in the following projects.
 The project is a way to learn how **variadic functions** work in C (functions that take a
 variable number of arguments, using `va_start`, `va_arg` and `va_end`), and to practise number
 base conversion and recursion. Everything is written following the 42 Norm, and compiles with
-`-Wall -Wextra -Werror`. The function uses my own [libft](../libft).
+`-Wall -Wextra -Werror`. The function uses my own [libft](../01_Libft).
 
 ### Prototype
 

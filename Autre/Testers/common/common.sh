@@ -3,6 +3,7 @@
 GREEN="\033[32m"; RED="\033[31m"; YELLOW="\033[33m"; CYAN="\033[36m"
 MAGENTA="\033[35m"; BOLD="\033[1m"; DIM="\033[2m"; RESET="\033[0m"
 TESTERS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_ROOT="$(cd "$TESTERS_DIR/../.." && pwd)"
 LOG_DIR="${RAKSA_LOG_DIR:-$TESTERS_DIR/logs}"
 STATUS=0
 SECTION=""

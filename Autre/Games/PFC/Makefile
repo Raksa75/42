@@ -4,7 +4,7 @@ CC			= cc
 CFLAGS		= -Wall -Wextra -Werror
 RM			= rm -f
 
-PRINTF_DIR	= ../../Printf
+PRINTF_DIR	= ../../../Projets_42/02_Printf
 PRINTF		= $(PRINTF_DIR)/libftprintf.a
 
 INCLUDES	= -I . -I $(PRINTF_DIR)

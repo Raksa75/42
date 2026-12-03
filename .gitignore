@@ -6,9 +6,9 @@
 a.out
 
 # Executables
-Games/PFC/pfc
-Training/SortList/test
-PushSwap/**/push_swap
+Autre/Games/PFC/pfc
+Autre/Training/SortList/test
+Projets_42/04_PushSwap/push_swap
 
 # Fichiers temporaires de vim
 *.swp

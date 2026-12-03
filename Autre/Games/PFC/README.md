@@ -18,10 +18,10 @@ functions, and writing a Makefile that builds another library.
 
 ## Compilation
 
-The game uses my [ft_printf](../../Printf), which is built automatically by the Makefile.
+The game uses my [ft_printf](../../../Projets_42/02_Printf), which is built automatically by the Makefile.
 
 ```bash
-cd Games/PFC
+cd Autre/Games/PFC
 make
 ```
 

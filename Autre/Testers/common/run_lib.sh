@@ -3,7 +3,7 @@
 source ../common/common.sh
 ID="$(basename "$PWD")"
 load_conf "$ID"
-SRC="${PROJECT_DIR:-$TESTERS_DIR/../$REPO_DIR}"
+SRC="${PROJECT_DIR:-$REPO_ROOT/$REPO_DIR}"
 TMP="$(mktemp -d)"
 parse_args "$@"
 
