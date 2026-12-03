@@ -1,0 +1,16 @@
+# expand_str (niveau 2, programme) : un test par ligne.
+# Chaque ligne donne les arguments du programme, ecrits comme dans le terminal.
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+-
+"See? It's easy to print the same thing"
+' this        time it      will     be    more complex  . '
+'No S*** Sherlock...' 'nAw S*** ShErLaWQ...'
+"comme c'est cocasse" 'vous avez entendu, Mathilde ?'
+'5'
+'Too' 'Many' 'Arguments'
+'7'
+""
+'un' 'deux' 'trois' 'quatre' 'cinq'
+$'\t  hello  \t world \t'
+'a'
+'  a  '

@@ -1,0 +1,15 @@
+# print_hex (niveau 2, programme) : un test par ligne.
+# Chaque ligne donne les arguments du programme, ecrits comme dans le terminal.
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+-
+'4324324'
+'98'
+'42'
+'10'
+'un' 'deux' 'trois' 'quatre' 'cinq'
+'0'
+'1'
+'15'
+'16'
+'255'
+'2147483647'

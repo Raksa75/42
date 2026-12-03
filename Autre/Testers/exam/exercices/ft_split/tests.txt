@@ -1,0 +1,11 @@
+# ft_split (niveau 3, fonction) : un test par ligne.
+# Chaque ligne donne les arguments du main de ce dossier (main.c).
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+""
+'   '
+'a'
+'hello'
+'three words apart'
+'  starting and ending   '
+$'\ttab\tet\nretour a la ligne '
+'a b c d e f'

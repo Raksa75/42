@@ -1,0 +1,13 @@
+# is_power_of_2 (niveau 1, fonction) : un test par ligne.
+# Chaque ligne donne les arguments du main de ce dossier (main.c).
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+'0'
+'1'
+'2'
+'3'
+'4'
+'6'
+'1024'
+'1023'
+'2147483648'
+'4294967295'

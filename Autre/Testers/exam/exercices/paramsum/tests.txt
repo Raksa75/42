@@ -1,0 +1,13 @@
+# paramsum (niveau 2, programme) : un test par ligne.
+# Chaque ligne donne les arguments du programme, ecrits comme dans le terminal.
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+-
+'fgex.;'
+'abc' '2altrb53c.sse'
+'abc' 'btarc'
+'fgex.;' '1' '2 ' '3' '4' '5' '6' ' 7' '8' '9' '10'
+'mais non!' 'mais non!'
+""
+'un' 'deux' 'trois' 'quatre' 'cinq'
+'a'
+'1' '2' '3' '4' '5' '6' '7' '8' '9' '10' '11' '12'

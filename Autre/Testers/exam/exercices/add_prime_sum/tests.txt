@@ -1,0 +1,15 @@
+# add_prime_sum (niveau 2, programme) : un test par ligne.
+# Chaque ligne donne les arguments du programme, ecrits comme dans le terminal.
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+-
+'5'
+'Too' 'Many' 'Arguments'
+'7'
+""
+'un' 'deux' 'trois' 'quatre' 'cinq'
+'0'
+'1'
+'2'
+'3'
+'100'
+'-5'

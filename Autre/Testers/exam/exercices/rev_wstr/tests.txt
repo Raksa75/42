@@ -1,0 +1,13 @@
+# rev_wstr (niveau 3, programme) : un test par ligne.
+# Chaque ligne donne les arguments du programme, ecrits comme dans le terminal.
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+'order in us put'
+'done! well it, did You'
+"You hate people! But I love gatherings. Isn't it ironic?"
+'abcdefghijklm'
+-
+""
+'un' 'deux' 'trois' 'quatre' 'cinq'
+'a'
+'hello'
+'the time of contempt precedes that of indifference'

@@ -1,0 +1,10 @@
+# ft_putstr (niveau 0, fonction) : un test par ligne.
+# Chaque ligne donne les arguments du main de ce dossier (main.c).
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+-
+""
+'a'
+'Hello World!'
+'  espaces  '
+"L'eSPrit nE peUt plUs pRogResSer"
+$'\ttab'

@@ -1,0 +1,9 @@
+# camel_to_snake (niveau 1, programme) : un test par ligne.
+# Chaque ligne donne les arguments du programme, ecrits comme dans le terminal.
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+-
+""
+'hereIsACamelCaseString'
+'helloWorld'
+'a'
+'iAmAString'

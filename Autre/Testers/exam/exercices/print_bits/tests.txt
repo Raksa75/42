@@ -1,0 +1,10 @@
+# print_bits (niveau 1, fonction) : un test par ligne.
+# Chaque ligne donne les arguments du main de ce dossier (main.c).
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+'0'
+'1'
+'2'
+'42'
+'127'
+'128'
+'255'

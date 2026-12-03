@@ -4,6 +4,8 @@ TESTERS="$(dirname "$(readlink -f "$0")")"
 REPO="$(cd "$TESTERS/../.." && pwd)"
 ART="$TESTERS/assets/raksa.ans"
 source "$TESTERS/common/common.sh"
+[ -f "$TESTERS/exam/exam.sh" ] && source "$TESTERS/exam/exam.sh"
+source "$TESTERS/common/recup.sh"
 GREEN="\033[32m"; RED="\033[31m"; YELLOW="\033[33m"; CYAN="\033[36m"
 MAGENTA="\033[35m"; BOLD="\033[1m"; DIM="\033[2m"; RESET="\033[0m"
 VG_OPT=""
@@ -153,7 +155,9 @@ usage() {
 		printf "  ${CYAN}raksa %-7s${RESET} [dossier] [fonction]  teste un %s\n" "$p" "$(project_name "$p")"
 	done
 	echo -e "  ${CYAN}raksa eval${RESET} [projet|ici] [dossier]  simule une correction (note estimee)"
+	echo -e "  ${CYAN}raksa exam${RESET} [exercice|liste]    simulateur d'examen (3h, grademe)"
 	echo -e "  ${CYAN}raksa all${RESET}                      teste tous les projets du depot"
+	echo -e "  ${CYAN}raksa recup${RESET} [nom|-l]            recupere un fichier telecharge (Windows -> WSL)"
 	echo -e "  ${CYAN}raksa log${RESET}                      affiche le log du dernier test"
 	echo -e "\n  ${DIM}[fonction] : ne lance que les tests dont le nom la contient (ex : raksa libft ft_split)${RESET}"
 	echo -e "  Options : ${CYAN}--no-valgrind${RESET} (plus rapide, sans les fuites), ${CYAN}-h${RESET} (aide)"
@@ -338,16 +342,22 @@ main_menu() {
 		select_menu 0 "Que veux-tu faire ?" \
 			"Tester un projet" \
 			"Simuler une correction   ${DIM}(tout est verifie, note estimee)${RESET}" \
+			"Simuler un examen        ${DIM}(3h, grademe, exercices au hasard)${RESET}" \
 			"Tester tous les projets de mon depot" \
+			"Recuperer un fichier telecharge  ${DIM}(Windows -> WSL)${RESET}" \
 			"Voir le dernier log" "Aide" "Quitter"
 		case "$MENU_RESULT" in
 			0) test_wizard 0 ;;
 			1) test_wizard 1 ;;
-			2) echo; ask_valgrind; FILTER=""; EVAL_MODE=0; run_all
+			2) EX_SHELL_RAN=0; exam_cmd
+			   [ "$EX_SHELL_RAN" = 1 ] && pause
+			   screen_on ;;
+			3) echo; ask_valgrind; FILTER=""; EVAL_MODE=0; run_all
 			   echo -e "\n  ${DIM}Les logs sont dans $TESTERS/logs/${RESET}"
 			   pause ;;
-			3) show_log || pause ;;
-			4) echo; usage; pause ;;
+			4) screen_off; recup_cmd; pause; screen_on ;;
+			5) show_log || pause ;;
+			6) echo; usage; pause ;;
 			*) goodbye ;;
 		esac
 	done
@@ -401,6 +411,8 @@ case "$CMD" in
 		;;
 	all) run_all ;;
 	log) show_log ;;
+	exam) exam_cmd "${ARGS[1]}" ;;
+	recup) recup_cmd "${ARGS[1]}" ;;
 	*)
 		if is_project "$CMD"; then
 			pick_dir_filter "$(default_dir "$CMD")" "${ARGS[@]:1}"

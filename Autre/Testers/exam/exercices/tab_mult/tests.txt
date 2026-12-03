@@ -1,0 +1,9 @@
+# tab_mult (niveau 2, programme) : un test par ligne.
+# Chaque ligne donne les arguments du programme, ecrits comme dans le terminal.
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+-
+'9'
+'12'
+'1'
+'4'
+'238'

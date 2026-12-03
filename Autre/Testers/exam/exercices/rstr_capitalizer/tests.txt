@@ -1,0 +1,13 @@
+# rstr_capitalizer (niveau 2, programme) : un test par ligne.
+# Chaque ligne donne les arguments du programme, ecrits comme dans le terminal.
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+-
+'a FiRSt LiTTlE TESt'
+'SecONd teST A LITtle BiT   Moar comPLEX' '   But... This iS not THAT COMPLEX' '     Okay, this is the last 1239809147801 but not    the least    t'
+'Okay i thing you got it!!! '
+'10'
+""
+'un' 'deux' 'trois' 'quatre' 'cinq'
+'a'
+$'hello\tworld'
+'a b c'

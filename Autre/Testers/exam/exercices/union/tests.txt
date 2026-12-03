@@ -1,0 +1,17 @@
+# union (niveau 1, programme) : un test par ligne.
+# Chaque ligne donne les arguments du programme, ecrits comme dans le terminal.
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+'zpadinton' 'paqefwtdjetyiytjneytjoeyjnejeyj'
+'ddf6vewg64f' 'gtwthgdwthdwfteewhrtag6h4ffdhsd'
+'rien' 'cette phrase ne cache rien'
+'rien'
+'a' 'b'
+'  lorem,ipsum  ' 'oooo'
+'this        ...       is sparta, then again, maybe    not' 'lol'
+-
+""
+'un' 'deux' 'trois' 'quatre' 'cinq'
+"" 'abc'
+'abc' ""
+'aaabbb' 'ba'
+'hello' 'world'

@@ -1,0 +1,15 @@
+# fprime (niveau 3, programme) : un test par ligne.
+# Chaque ligne donne les arguments du programme, ecrits comme dans le terminal.
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+-
+'225225'
+'8333325'
+'9539' 'btarc'
+'42'
+'mais non!' 'mais non!'
+'un' 'deux' 'trois' 'quatre' 'cinq'
+'1'
+'2'
+'9539'
+'804577'
+'4'

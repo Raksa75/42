@@ -1,0 +1,16 @@
+# ft_atoi_base (niveau 2, fonction) : un test par ligne.
+# Chaque ligne donne les arguments du main de ce dossier (main.c).
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+'0' '10'
+'42' '10'
+'-42' '10'
+'ff' '16'
+'FF' '16'
+'12fdb3' '16'
+'12FDB3' '16'
+'101010' '2'
+'777' '8'
+'-1a' '16'
+'123' '4'
+'7fffffff' '16'
+'-80000000' '16'

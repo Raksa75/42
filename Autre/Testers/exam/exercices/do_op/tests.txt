@@ -1,0 +1,17 @@
+# do_op (niveau 1, programme) : un test par ligne.
+# Chaque ligne donne les arguments du programme, ecrits comme dans le terminal.
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+'123' '*' '456'
+'9828' '/' '234'
+'9828' '%' '234'
+'9828' '/' '2'
+'1' '+' '-43'
+-
+""
+'un' 'deux' 'trois' 'quatre' 'cinq'
+'1' '+' '1'
+'-12' '*' '3'
+'10' '-' '25'
+'-7' '/' '2'
+'-7' '%' '3'
+'2147483647' '+' '0'

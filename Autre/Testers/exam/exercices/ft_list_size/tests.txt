@@ -1,0 +1,7 @@
+# ft_list_size (niveau 2, fonction) : un test par ligne.
+# Chaque ligne donne les arguments du main de ce dossier (main.c).
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+-
+'a'
+'a' 'b'
+'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j'

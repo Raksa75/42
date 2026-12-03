@@ -118,6 +118,8 @@ raksa ici             # tests the project of the current folder
 raksa libft ft_split  # runs only the tests of one function
 raksa eval ici        # simulates a peer-evaluation, with an estimated grade
 raksa all             # tests all the projects of this repo
+raksa exam            # exam simulator: 3 hours, random exercises, grademe
+raksa recup           # gets a file downloaded on Windows into WSL
 ```
 
 See the [Testers README](./Autre/Testers/README.md) for all the options.

@@ -1,0 +1,14 @@
+# pgcd (niveau 2, programme) : un test par ligne.
+# Chaque ligne donne les arguments du programme, ecrits comme dans le terminal.
+# Une ligne "-" lance le test sans argument. Les lignes qui commencent par # sont ignorees.
+-
+'2' '8'
+'98'
+'42' '12'
+'42' '10'
+""
+'un' 'deux' 'trois' 'quatre' 'cinq'
+'14' '77'
+'17' '3'
+'7' '7'
+'1' '1000'

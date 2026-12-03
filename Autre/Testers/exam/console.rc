@@ -1,0 +1,61 @@
+# Console d'examen de raksa : ouverte par "raksa exam" avec bash --rcfile.
+# C'est un vrai terminal (ls, vim, cc...) avec en plus les commandes de l'examen.
+# Elles retrouvent toutes seules l'examen en cours (fichier ~/exam/.session).
+
+# tes reglages habituels (alias, couleurs...)
+[ -f "$HOME/.bashrc" ] && source "$HOME/.bashrc"
+
+_exam_load() { [ -f "$EXAM_STATE" ] && source "$EXAM_STATE"; }
+
+# Apres un grademe reussi, va dans le dossier rendu/ du nouvel exercice.
+_exam_suivre() {
+	_exam_load
+	if [ "$E_NUM" != "$1" ] && [ "$E_FINI" != 1 ] && [ -d "$EXAM_WORK/ex$E_NUM/rendu" ]; then
+		cd "$EXAM_WORK/ex$E_NUM/rendu" || return
+		echo -e "  \033[2m-> te voila dans ${PWD/#$HOME/\~}\033[0m"
+	fi
+}
+
+grademe() {
+	local avant r
+	_exam_load
+	avant="$E_NUM"
+	"$EXAM_RAKSA" exam grademe
+	r=$?
+	_exam_suivre "$avant"
+	return $r
+}
+status() { "$EXAM_RAKSA" exam status; }
+consigne() { "$EXAM_RAKSA" exam consigne; }
+finish() { "$EXAM_RAKSA" exam finish; }
+aide() { "$EXAM_RAKSA" exam aide-console; }
+
+# Le prompt : temps restant (rouge sous 15 min), exercice et dossier. Ferme la console
+# quand l'examen est fini (finish, dernier niveau reussi ou temps ecoule).
+_exam_prompt() {
+	local left t c='\[\033[36m\]'
+	_exam_load
+	if [ "$E_MODE" = exam ] && [ "$E_FINI" != 1 ]; then
+		left=$(( E_START + E_DUREE - $(date +%s) ))
+		if [ "$left" -le 0 ]; then
+			# temps ecoule : raksa affiche la note et termine l'examen
+			"$EXAM_RAKSA" exam status
+			_exam_load
+		fi
+	fi
+	if [ "$E_FINI" = 1 ]; then
+		echo -e "\n  \033[2mL'examen est termine : la console se ferme.\033[0m"
+		exit 0
+	fi
+	if [ "$E_MODE" = exam ]; then
+		t=$(printf '%dh%02d' $((left / 3600)) $((left % 3600 / 60)))
+		[ "$left" -lt 900 ] && c='\[\033[31m\]'
+	else
+		t="entrainement"
+	fi
+	PS1="\[\033[1m\]examshell $c[$t]\[\033[0m\]\[\033[2m\] ex$E_NUM $E_EXO\[\033[0m\] \w \$ "
+}
+PROMPT_COMMAND=_exam_prompt
+
+_exam_load
+cd "$EXAM_WORK/ex$E_NUM/rendu" 2>/dev/null

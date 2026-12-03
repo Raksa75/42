@@ -2,7 +2,8 @@
 
 Testers for my 42 projects. Each tester checks what will be submitted (files, README, 42
 header), the Makefile and the Norm, runs the tests, then checks for memory leaks with
-`valgrind`. It can also simulate a peer-evaluation and give an estimated grade.
+`valgrind`. It can also simulate a peer-evaluation and give an estimated grade, and
+[simulate an exam](#simulating-an-exam) with a timer and a `grademe` command.
 
 | Folder | Project tested | What is checked |
 |---|---|---|
@@ -57,6 +58,8 @@ raksa gnl [folder] [function]       # tests a get_next_line
 raksa push_swap [folder] [function] # tests a push_swap
 raksa eval [project|ici] [folder]   # simulates a peer-evaluation, with an estimated grade
 raksa all                           # tests all the projects of this repo
+raksa exam [exercise|liste]         # exam simulator (3 hours, grademe)
+raksa recup [name|-l]               # gets a downloaded file into WSL (Windows -> Linux)
 raksa log                           # shows the log of the last test
 raksa --no-valgrind                 # faster, without the leak check
 raksa -h                            # help
@@ -151,6 +154,108 @@ and ends with an evaluation sheet and an estimated grade:
 It is only an estimation: the evaluator can test other cases, ask you to explain your code,
 or ask for a small modification.
 
+## Simulating an exam
+
+`raksa exam` (or "Simuler un examen" in the menu) recreates the exam of the C basics
+(rank 02): 55 exercises in 4 levels, 3 hours, and an `examshell` terminal with a timer.
+
+```bash
+raksa exam            # starts an exam, or reopens the console of the one in progress
+raksa exam ft_split   # practice on one exercise, without a timer
+raksa exam liste      # the exercises of each level
+raksa exam grademe    # grades the current exercise from any terminal (also: status, consigne)
+```
+
+The menu also offers to practise on one level, with random exercises and no timer.
+
+**How it works.** The exam takes place in `~/exam/`. Each exercise gets its own folder,
+created when the previous one is passed:
+
+```
+~/exam/
+├── ex0/
+│   ├── consigne/consigne.txt   # the subject
+│   └── rendu/                  # write your files here (for example first_word.c)
+├── ex1/  ...
+└── traces/                     # the details of each failed grademe
+```
+
+When the exam starts, **the exam console opens**: a real terminal (`ls`, `vim`, `cc`...)
+already in the `rendu/` folder of the exercise, with the time left in the prompt
+(`examshell [2h41] ex0 first_word ~/exam/ex0/rendu $`). Write your code there (or in VS
+Code), then type `grademe`. These commands find the exam in progress by themselves, from
+any folder:
+
+| Command | What it does |
+|---|---|
+| `grademe` | grades the exercise; if it passes, the next exercise starts and the console goes to its `rendu/` folder |
+| `status` | time left, grade, current exercise |
+| `consigne` | shows the subject again |
+| `aide` | the list of these commands |
+| `finish` | ends the exam and shows the grade |
+| `exit` | closes the console: the exam is saved, `raksa exam` reopens it (the timer keeps running) |
+
+The console closes by itself when the exam is over: `finish`, last level passed, or time
+up. Your usual `~/.bashrc` (aliases...) is loaded in it.
+
+Passing level 0 gives 25/100, level 1 50/100, and so on up to 100/100. A failed exercise
+can be tried again, as many times as needed, until the 3 hours are over.
+
+**What `grademe` checks**, like the real grading (the Norm is not checked):
+
+1. the expected files are in `rendu/`;
+2. they compile with `cc -Wall -Wextra -Werror`;
+3. only the functions allowed by the subject are used;
+4. the program (or, for a function, a test `main` that calls it) gives exactly the same
+   output as the reference solution, on about 10 to 20 tests per exercise: the examples of
+   the subject, no argument, too many arguments, empty strings, tabs, `INT_MIN`/`INT_MAX`...
+   A crash or a program still running after 5 seconds fails.
+
+When a test fails, `grademe` shows the command, the expected output and yours, with
+`cat -A` (`$` marks the end of a line, `^I` a tab). All the failed tests are written in
+`~/exam/traces/`.
+
+**Where the exercises come from.** The subjects and most reference solutions come from
+[terminal-42s/42_examshell](https://github.com/terminal-42s/42_examshell), downloaded the
+first time into `exam/banque/` (not pushed, a fixed version). The tests, the test `main`
+files and the corrected solutions are mine, in `exam/exercices/<exercise>/`:
+
+- `tests.txt`: one test per line, the arguments written as in a terminal (`-` = no
+  argument);
+- `main.c`: for the exercises that ask for a function, the `main` that calls it;
+- `solution.c`: replaces the reference solution of that repository when it is wrong
+  (`ft_atoi` did not skip the spaces, `last_word` did not handle tabs, `ft_rrange` did not
+  compile alone).
+
+To add a test, add a line to the `tests.txt` of the exercise.
+
+## Getting a downloaded file into WSL
+
+On Windows with WSL, the files downloaded with the browser or the Claude app are in the
+Windows `Downloads` folder, not in Linux. `raksa recup` gets them:
+
+```bash
+raksa recup             # choose one of the last downloads
+raksa recup raksa_exam  # the last download whose name starts with "raksa_exam"
+raksa recup -l          # the list of the last downloads
+```
+
+- It finds the `Downloads` folder by itself: the one of the Windows account
+  (`C:\Users\<account>\Downloads`, seen as `/mnt/c/Users/<account>/Downloads` in WSL), or
+  `~/Downloads` on Linux (at 42 for example). To force it:
+  `export RAKSA_DOWNLOADS=/path/to/the/folder`, or `export WIN_USER=<account>`.
+- An archive (`.tar.gz`, `.tgz`, `.tar`, `.zip`) is extracted. If it comes from this repo
+  (its top folders already exist at the root of the repo), it is extracted at the root of
+  the repo, from any sub-folder; otherwise in the current folder. An archive with paths
+  that go out of the folder (`/` or `..`) is refused.
+- Another file is copied in the current folder.
+- Before writing anything, it shows what is new and what will be replaced, and asks.
+- Text files written on Windows get Linux line endings (Windows adds a `\r` at the end of
+  each line, which breaks shell scripts and some compilations).
+
+Files copied with the Windows Explorer get a `:Zone.Identifier` file next to them: copied
+with `raksa recup`, they don't.
+
 ## Comparing with the last run
 
 Each run is compared with the previous one on the same folder. The testers show what
@@ -229,6 +334,11 @@ Testers/
 ├── printf/             # project.conf + run.sh + test_printf.c
 ├── gnl/                # project.conf + run.sh + test_gnl.c
 ├── push_swap/          # project.conf + run.sh + test_push_swap.c (with its own checker)
+├── common/recup.sh     # raksa recup: gets a downloaded file into WSL
+├── exam/exam.sh        # the exam simulator (raksa exam)
+├── exam/console.rc     # the exam console: grademe, status, consigne, finish
+├── exam/exercices/     # tests.txt, main.c and corrected solutions of the 55 exercises
+├── exam/banque/        # the subjects, downloaded the first time (not pushed)
 └── _modele/            # template to add a new project
 ```
 
