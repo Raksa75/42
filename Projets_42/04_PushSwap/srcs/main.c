@@ -6,7 +6,7 @@
 /*   By: nzimmerm <nzimmerm@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 16:55:39 by nzimmerm          #+#    #+#             */
-/*   Updated: 2026/12/14 17:07:55 by nzimmerm         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:29:09 by nzimmerm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	assign_index(ps.a);
-	ft_printf("disorder : %d%%\n", (int)(compute_disorder(ps.a) * 100));
+	ps.disorder = compute_disorder(ps.a);
 	if (!is_sorted(ps.a))
 	{
 		if (ps.size_a == 2)

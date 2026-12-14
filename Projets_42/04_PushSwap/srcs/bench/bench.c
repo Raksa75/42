@@ -6,7 +6,7 @@
 /*   By: nzimmerm <nzimmerm@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 17:04:52 by nzimmerm          #+#    #+#             */
-/*   Updated: 2026/12/14 17:15:13 by nzimmerm         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:34:34 by nzimmerm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,12 +39,28 @@ static void	put_counts(t_ps *ps)
 	ft_putstr_fd("\n", 2);
 }
 
+//Affiche le desorder en % de la stack
+static void	put_disorder(double disorder)
+{
+	int	x;
+
+	x = (int)(disorder * 10000 + 0.5);
+	ft_putstr_fd("[bench] disorder: ", 2);
+	ft_putnbr_fd(x / 100, 2);
+	ft_putstr_fd(".", 2);
+	if (x % 100 < 10)
+		ft_putstr_fd("0", 2);
+	ft_putnbr_fd(x % 100, 2);
+	ft_putstr_fd("%\n", 2);
+}
+
 //Additionne total, affiche total et affiche appelle put_counts
 void	print_bench(t_ps *ps)
 {
 	long	total;
 	int		i;
 
+	put_disorder(ps->disorder);
 	total = 0;
 	i = 0;
 	while (i < 11)
