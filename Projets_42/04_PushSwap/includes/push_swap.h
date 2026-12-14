@@ -6,7 +6,7 @@
 /*   By: nzimmerm <nzimmerm@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:40:49 by nzimmerm          #+#    #+#             */
-/*   Updated: 2026/12/02 16:17:19 by nzimmerm         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:04:28 by nzimmerm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,10 @@
 # define RRA 8
 # define RRB 9
 # define RRR 10
+# define ADAPTIVE 0
+# define SIMPLE 1
+# define MEDIUM 2
+# define COMPLEX 3
 
 typedef struct s_node
 {
@@ -44,6 +48,9 @@ typedef struct s_ps
 	t_node	*b;
 	int		size_a;
 	int		size_b;
+	int		strategy;
+	int		bench;
+	double	disorder;
 	long	count[11];
 }	t_ps;
 
@@ -72,4 +79,16 @@ t_node	*node_new(int value);
 void	stack_add_back(t_node **top, t_node *new);
 void	stack_free(t_node **top);
 
+int		has_duplicates(t_node *a);
+int		fill_stack(t_ps *ps, int argc, char **argv, int start);
+int		is_sorted(t_node *a);
+void	assign_index(t_node *a);
+
+void	sort_two(t_ps *ps);
+void	sort_three(t_ps *ps);
+
+double	compute_disorder(t_node *a);
+int		parse_options(t_ps *ps, int argc, char **argv);
+
+void	print_bench(t_ps *ps);
 #endif
