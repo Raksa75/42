@@ -6,7 +6,7 @@
 /*   By: nzimmerm <nzimmerm@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:40:49 by nzimmerm          #+#    #+#             */
-/*   Updated: 2026/12/14 17:04:28 by nzimmerm         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:55:09 by nzimmerm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,41 +54,46 @@ typedef struct s_ps
 	long	count[11];
 }	t_ps;
 
-void	st_swap(t_node **top);
-void	sa(t_ps *ps);
-void	sb(t_ps *ps);
-void	ss(t_ps *ps);
+void		st_swap(t_node **top);
+void		sa(t_ps *ps);
+void		sb(t_ps *ps);
+void		ss(t_ps *ps);
 
-void	st_push(t_node **from, t_node **to);
-void	pa(t_ps *ps);
-void	pb(t_ps *ps);
+void		st_push(t_node **from, t_node **to);
+void		pa(t_ps *ps);
+void		pb(t_ps *ps);
 
-void	st_rotate(t_node **top);
-void	ra(t_ps *ps);
-void	rb(t_ps *ps);
-void	rr(t_ps *ps);
+void		st_rotate(t_node **top);
+void		ra(t_ps *ps);
+void		rb(t_ps *ps);
+void		rr(t_ps *ps);
 
-void	st_rrotate(t_node **top);
-void	rra(t_ps *ps);
-void	rrb(t_ps *ps);
-void	rrr(t_ps *ps);
+void		st_rrotate(t_node **top);
+void		rra(t_ps *ps);
+void		rrb(t_ps *ps);
+void		rrr(t_ps *ps);
 
-int		read_number(const char *str, int *out);
+int			read_number(const char *str, int *out);
 
-t_node	*node_new(int value);
-void	stack_add_back(t_node **top, t_node *new);
-void	stack_free(t_node **top);
+t_node		*node_new(int value);
+void		stack_add_back(t_node **top, t_node *new);
+void		stack_free(t_node **top);
 
-int		has_duplicates(t_node *a);
-int		fill_stack(t_ps *ps, int argc, char **argv, int start);
-int		is_sorted(t_node *a);
-void	assign_index(t_node *a);
+int			has_duplicates(t_node *a);
+int			fill_stack(t_ps *ps, int argc, char **argv, int start);
+int			is_sorted(t_node *a);
+void		assign_index(t_node *a);
 
-void	sort_two(t_ps *ps);
-void	sort_three(t_ps *ps);
+void		sort_two(t_ps *ps);
+void		sort_three(t_ps *ps);
 
-double	compute_disorder(t_node *a);
-int		parse_options(t_ps *ps, int argc, char **argv);
+double		compute_disorder(t_node *a);
+int			parse_options(t_ps *ps, int argc, char **argv);
 
-void	print_bench(t_ps *ps);
+void		print_bench(t_ps *ps);
+
+void		sort_stack(t_ps *ps);
+void		sort_simple(t_ps *ps);
+void		sort_medium(t_ps *ps);
+void		sort_complex(t_ps *ps);
 #endif

@@ -6,7 +6,7 @@
 /*   By: nzimmerm <nzimmerm@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 17:04:52 by nzimmerm          #+#    #+#             */
-/*   Updated: 2026/12/14 17:34:34 by nzimmerm         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:14:39 by nzimmerm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,28 @@ static void	put_disorder(double disorder)
 	ft_putstr_fd("%\n", 2);
 }
 
+// affiche la strategie utilisee et sa complexite
+static void	put_strategy(t_ps *ps)
+{
+	ft_putstr_fd("[bench] strategy: ", 2);
+	if (ps->strategy == SIMPLE)
+		ft_putstr_fd("Simple / O(n^2)\n", 2);
+	else if (ps->strategy == MEDIUM)
+		ft_putstr_fd("Medium / O(n√n)\n", 2);
+	else if (ps->strategy == COMPLEX)
+		ft_putstr_fd("Complex / O(n log n)\n", 2);
+	else
+	{
+		ft_putstr_fd("Adaptive / ", 2);
+		if (ps->disorder < 0.2)
+			ft_putstr_fd("O(n^2)\n", 2);
+		else if (ps->disorder < 0.5)
+			ft_putstr_fd("O(n√n)\n", 2);
+		else
+			ft_putstr_fd("O(n log n)\n", 2);
+	}
+}
+
 //Additionne total, affiche total et affiche appelle put_counts
 void	print_bench(t_ps *ps)
 {
@@ -61,6 +83,7 @@ void	print_bench(t_ps *ps)
 	int		i;
 
 	put_disorder(ps->disorder);
+	put_strategy(ps);
 	total = 0;
 	i = 0;
 	while (i < 11)

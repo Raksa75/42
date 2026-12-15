@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: nzimmerm <nzimmerm@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 16:55:39 by nzimmerm          #+#    #+#             */
-/*   Updated: 2026/12/14 17:39:11 by nzimmerm         ###   ########.fr       */
+/*   Created: 2026/12/15 14:07:53 by nzimmerm          #+#    #+#             */
+/*   Updated: 2026/12/15 14:08:00 by nzimmerm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,15 +28,10 @@ int	main(int argc, char **argv)
 	}
 	assign_index(ps.a);
 	ps.disorder = compute_disorder(ps.a);
-	if (!is_sorted(ps.a))
-	{
-		if (ps.size_a == 2)
-			sort_two(&ps);
-		else if (ps.size_a == 3)
-			sort_three(&ps);
-	}
+	sort_stack(&ps);
 	if (ps.bench)
 		print_bench(&ps);
 	stack_free(&ps.a);
+	stack_free(&ps.b);
 	return (0);
 }

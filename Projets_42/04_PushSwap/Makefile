@@ -20,6 +20,10 @@ SRCS		= srcs/main.c \
 			  srcs/algo/sort_small.c \
 			  srcs/algo/disorder.c \
 			  srcs/bench/bench.c \
+			  srcs/algo/dispatch.c \
+			  srcs/algo/sort_simple.c \
+			  srcs/algo/sort_medium.c \
+			  srcs/algo/sort_complex.c \
 
 OBJS		= $(SRCS:.c=.o)
 
