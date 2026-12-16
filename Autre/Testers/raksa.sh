@@ -38,7 +38,7 @@ detect() {
 		h="$(project_header "$p")"
 		[ -f "$1/$h" ] && { echo "$p"; return; }
 	done
-	for p in $(projects); do
+	for p in $(projects | tac); do
 		h="$(project_header "$p")"
 		[ -n "$(find "$1" -maxdepth 3 -name "$h" -not -path '*/.git/*' 2>/dev/null | head -1)" ] \
 			&& { echo "$p"; return; }
