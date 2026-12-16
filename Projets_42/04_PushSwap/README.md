@@ -1,4 +1,4 @@
-*This activity has been created as part of the 42 curriculum by nzimmerm, LOGIN2.*
+*This activity has been created as part of the 42 curriculum by nzimmerm, luhartma.*
 
 # push_swap
 
@@ -64,8 +64,6 @@ Example of `--bench` output (stderr):
 
 ## Algorithms
 
-> TODO: to be written together once the algorithms are implemented.
-
 ### Disorder metric
 
 Before any move, the program measures the disorder of stack `a`: it looks at every pair of numbers and counts the pairs where the bigger number comes first. The disorder is `mistakes / total_pairs`, between 0 (already sorted) and 1 (reverse order). Computing it costs O(n²) comparisons but no operation on the stacks.
@@ -83,23 +81,39 @@ In adaptive mode, 2 and 3 numbers are sorted with a dedicated routine that uses 
 
 ### Simple strategy: O(n²)
 
-> TODO: method, why it is O(n²) in number of operations.
+Method: minimum extraction (a selection sort adapted to two stacks).
+
+1. Find the position of the smallest number in `a`.
+2. Bring it to the top with the shortest rotation: `ra` if it is in the upper half of the stack, `rra` otherwise.
+3. Push it to `b` with `pb`. Repeat until `a` is empty.
+4. Push everything back with `pa`: the biggest number was pushed last, so it comes back first, and the stack ends up sorted.
+
+Why O(n²): for each of the n numbers, bringing the minimum to the top can cost up to half of the remaining stack, so the total number of operations grows like n². Measured: about 1 600 operations for 100 random numbers and about 31 000 for 500. This strategy is only chosen by the adaptive mode on nearly sorted inputs (disorder below 0.2), where the minimum is usually close to the top and the cost stays low (about 9 000 operations for 500 numbers with 12% disorder). On random inputs an O(n²) method cannot reach the 500-number thresholds, which is why the adaptive mode never uses it there.
 
 ### Medium strategy: O(n√n)
 
-> TODO: method, chunk size, why it is O(n√n).
+> TODO: luhartma metod
 
 ### Complex strategy: O(n log n)
 
-> TODO: method, why it is O(n log n).
+Method: LSD binary radix sort on the indexes.
+
+1. Every number is replaced by its index (its rank, from 0 to n − 1), so only small non-negative integers are sorted, whatever the original values are.
+2. `max_bits` is the number of bits needed to write the biggest index (n − 1).
+3. For each bit, from the rightmost one: look at every number of `a` exactly once; if the bit is 0, `pb`, otherwise `ra`. Then `pa` until `b` is empty.
+4. Each pass keeps the order of the previous passes (the numbers left in `a` only rotate, and the ones sent to `b` are reversed twice), so after the last bit the stack is fully sorted.
+
+The bit is read with `(index / div) % 2`, where `div` starts at 1 and doubles at each pass.
+
+Why O(n log n): there are log₂(n) passes (7 bits for 100 numbers, 9 bits for 500) and each pass costs about 1.5 × n operations (n `pb`/`ra`, plus one `pa` for each 0 bit). Measured: about 1 080 operations for 100 numbers and about 6 800 for 500.
 
 ### Adaptive strategy
 
 | Disorder | Method used | Complexity |
 |---|---|---|
-| < 0.2 | simple strategy | O(n²) |
-| 0.2 to 0.5 | medium strategy | O(n√n) |
-| ≥ 0.5 | complex strategy | O(n log n) |
+| < 0.2 | simple strategy (minimum extraction) | O(n²) |
+| 0.2 to 0.5 | medium strategy (TODO) | O(n√n) |
+| ≥ 0.5 | complex strategy (radix) | O(n log n) |
 
 > TODO: rationale for the thresholds, time and space complexity argument.
 
@@ -107,8 +121,10 @@ In adaptive mode, 2 and 3 numbers are sorted with a dedicated routine that uses 
 
 | Input size | Target (excellent) | Our result |
 |---|---|---|
-| 100 random numbers | < 700 | TODO |
-| 500 random numbers | < 5500 | TODO |
+| 100 random numbers | < 700 | radix: ~1 080, adaptive: TODO |
+| 500 random numbers | < 5500 | radix: ~6 800, adaptive: TODO |
+
+Random inputs have a disorder very close to 50% (about 49% to 51% for 500 numbers), so in adaptive mode they are sorted by either the medium or the complex strategy: both have to stay under the thresholds.
 
 ## Implementation
 
@@ -132,8 +148,8 @@ srcs/
 
 | Learner | Work |
 |---|---|
-| nzimmerm | operations, parsing and error handling, stack utilities, index, disorder, options, dispatch, small sorts, `--bench`, Makefile |
-| LOGIN2 | TODO |
+| nzimmerm | TODO |
+| luhartma| TODO |
 | Both | TODO: algorithms, tests, README |
 
 ## Resources
@@ -141,10 +157,8 @@ srcs/
 - [Big O notation (Wikipedia)](https://en.wikipedia.org/wiki/Big_O_notation)
 - [Sorting algorithm (Wikipedia)](https://en.wikipedia.org/wiki/Sorting_algorithm)
 - [Radix sort (Wikipedia)](https://en.wikipedia.org/wiki/Radix_sort)
-- TODO: add the articles and tutorials you used
+- [YouTube video used while working on the algorithms](https://www.youtube.com/watch?v=1RHwovkGLuw)
 
 ### AI usage
 
-> TODO: adjust to what you really did.
-
-Claude (Anthropic) was used as a tutor: explaining concepts (linked lists, pointers, complexity), splitting the project into small exercises, and reviewing our code to point out bugs and Norm errors. The parsing, stack, operation, disorder and dispatch functions were written by us from those explanations. Some boilerplate was provided by the AI and reviewed before use: the Makefile, parts of the `--bench` display and the test programs.
+Claude (Anthropic) was used as a tutor: explaining concepts (linked lists, pointers, complexity), splitting the project into small exercises, and reviewing our code to point out bugs and Norm errors. The parsing, stack, operation, disorder, dispatch, simple and radix functions were written by us from those explanations. The AI also made an animated explanation of the radix sort and a web visualizer that replays the output of push_swap, used to understand and check the algorithms. Some boilerplate was provided by the AI and reviewed before use: the Makefile, parts of the `--bench` display and the test programs.
